@@ -133,7 +133,7 @@ Custom launcher / tolerance options:
 python3 tests/run_tests.py --exe ./ShengBTE --mpi "mpirun -np 1" --omp 8 --rtol 1e-3
 ```
 
-Each test runs in an isolated temporary directory (`tests/_work/`) and checks that the maximum relative matrix spectral-norm error $\|\boldsymbol{\kappa}(T) - \boldsymbol{\kappa}_{\text{ref}}(T)\|_2 / \|\boldsymbol{\kappa}_{\text{ref}}(T)\|_2$ across all temperatures remains below $10^{-3}$.
+Each test runs in an isolated temporary directory (`tests/_work/`) and checks that the maximum relative matrix spectral-norm error across all temperatures remains below 0.001.
 
 ---
 
@@ -159,7 +159,7 @@ Each test runs in an isolated temporary directory (`tests/_work/`) and checks th
 1. **Strict FP32/FP64 Precision Boundary**:
    All module interfaces, harmonic quantities, stored arrays (`Vp_plus_matrix`, `Gamma_plus`, `rate_scatt`), and Pulay mixing linear algebra (`B`, `F_n`, `R_n_his`) are maintained in **FP64 (`real(dp)`)**. Single-precision (`real(sp)`) shadow arrays (`*_sp`) are strictly local to individual OpenACC kernels inside `processes.f90` and `iterations.f90`.
 2. **1D Contiguous Process Cache**:
-   Retained absorption ($+$) and emission ($-$) processes for each rank's assigned IBZ modes are stored in six 1D integer arrays (`plus_i, plus_kp, plus_ii, plus_j, plus_k, plus_ss`, and `minus_*`) sorted by the 64-bit loop-order key `hcode`. Processes belonging to local IBZ mode `nn` occupy the contiguous slice `Naccum_plus_array(nn) + 1` through `Naccum_plus_array(nn) + N_plus(mm)`.
+   Retained absorption and emission processes for each rank's assigned IBZ modes are stored in six 1D integer arrays (`plus_i, plus_kp, plus_ii, plus_j, plus_k, plus_ss`, and `minus_*`) sorted by the 64-bit loop-order key `hcode`. Processes belonging to local IBZ mode `nn` occupy the contiguous slice `Naccum_plus_array(nn) + 1` through `Naccum_plus_array(nn) + N_plus(mm)`.
 3. **Adding New Scattering Mechanisms**:
    - **Diagonal relaxation rates (RTA level)**: Evaluate the mode-resolved scattering rate `rate_new(Nbands, Nlist)` in FP64 before or inside the temperature loop in `ShengBTE.f90` and add it to `rate_scatt` alongside `rate_scatt_isotope` prior to computing `tau_zero = 1 / rate_scatt`.
    - **Off-diagonal BTE mode coupling**: Add the corresponding partner-mode coupling sum to `DeltaF` in `iteration` (`iterations.f90`) and `DeltaF_sp` in `iterationgpu` (`iterations.f90`), following the pattern of the `Iso_Ind1 / Iso_Ind2 / Gamma_iso_sp` isotopic kernel. The outer damped Pulay mixing loop in `ShengBTE.f90` requires no modification.
