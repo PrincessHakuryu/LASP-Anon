@@ -1,4 +1,55 @@
-*.mod
+# ================= Fortran / Build Artifacts =================
 *.o
-ShengBTE
+*.mod
+*.smod
+*.a
+*.so
+/ShengBTE
+/LASP-Anon
+
+# ================= ShengBTE / LASP-Anon Outputs ==============
+BTE.*
+T[0-9]*K/
+tests/_work/
+tests/tmp*/
 *.log
+*.out
+*.err
+
+# ================= VASP Proprietary & Scratch Files ==========
+# Never redistribute commercial VASP POTCAR pseudopotentials
+POTCAR
+WAVECAR
+CHGCAR
+CHG
+PROCAR
+LOCPOT
+ELFCAR
+PCDAT
+REPORT
+DYNMAT
+EIGENVAL
+DOSCAR
+XDATCAR
+OSZICAR
+IBZKPT
+SYMMETRY
+OUTCAR
+vasprun.xml
+pbsvasp
+
+# ================= Python / MLP Weights & Cache ==============
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+*.pt2
+*.nqx
+
+# ================= OS & Editor Files =========================
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.vscode/
+.idea/
