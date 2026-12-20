@@ -1,4 +1,4 @@
-!  ChihayaAnon, a GPU-accelerated derivative of ShengBTE
+!  LASP-Anon, a GPU-accelerated derivative of ShengBTE
 !  A solver for the Boltzmann Transport Equation for phonons
 !
 !  Copyright (C) 2012-2023 Wu Li wu.li.phys2011@gmail.com

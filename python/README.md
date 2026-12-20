@@ -65,7 +65,7 @@ python nnp-kappa.py \
     --workdir BaCuScSe3-BTE \
     --no-relax \
     --no-relax-cell \
-    --fc2-dim 2 2 1 \ll
+    --fc2-dim 2 2 1 \
     
     --fc3-dim 2 2 1 \
     --fc3-cutoff -3 \
