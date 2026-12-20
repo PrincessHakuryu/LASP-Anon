@@ -42,7 +42,7 @@ LASP-Anon/
 ### Prerequisites
 1. **NVIDIA HPC SDK** (`nvfortran` / `mpif90` with OpenACC and CUDA support; tested with NVHPC 24.5–25.3, CUDA 12.x)
 2. **BLAS / LAPACK** (e.g., Intel oneAPI MKL or OpenBLAS/Netlib LAPACK providing `dgesv`, `zheev`, etc.)
-3. **spglib** (`libsymspg`, C/Fortran crystal-symmetry library, tested with v2.x)
+3. **spglib** (`libsymspg`, C/Fortran crystal-symmetry library, tested with v2.6)
 
 ### Portable `src/arch.make` Configuration
 Edit `src/arch.make` (or pass environment variables directly to `make`) to match your local `spglib` path and target GPU compute capability (`cc70` = V100, `cc80` = A100, `cc89` = RTX 4090):
