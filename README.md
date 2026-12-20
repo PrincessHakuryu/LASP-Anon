@@ -157,7 +157,7 @@ Each test runs in an isolated temporary directory (`tests/_work/`) and checks th
 ### Data-Layout Conventions & Extending Physical Models
 
 1. **Strict FP32/FP64 Precision Boundary**:
-   All module interfaces, harmonic quantities ($\omega_\lambda, \mathbf{e}_\lambda, \mathbf{v}_\lambda$), stored arrays (`Vp_plus_matrix`, `Gamma_plus`, `rate_scatt`), and Pulay mixing linear algebra (`B`, `F_n`, `R_n_his`) are maintained in **FP64 (`real(dp)`)**. Single-precision (`real(sp)`) shadow arrays (`*_sp`) are strictly local to individual OpenACC kernels inside `processes.f90` and `iterations.f90`.
+   All module interfaces, harmonic quantities, stored arrays (`Vp_plus_matrix`, `Gamma_plus`, `rate_scatt`), and Pulay mixing linear algebra (`B`, `F_n`, `R_n_his`) are maintained in **FP64 (`real(dp)`)**. Single-precision (`real(sp)`) shadow arrays (`*_sp`) are strictly local to individual OpenACC kernels inside `processes.f90` and `iterations.f90`.
 2. **1D Contiguous Process Cache**:
    Retained absorption ($+$) and emission ($-$) processes for each rank's assigned IBZ modes are stored in six 1D integer arrays (`plus_i, plus_kp, plus_ii, plus_j, plus_k, plus_ss`, and `minus_*`) sorted by the 64-bit loop-order key `hcode`. Processes belonging to local IBZ mode `nn` occupy the contiguous slice `Naccum_plus_array(nn) + 1` through `Naccum_plus_array(nn) + N_plus(mm)`.
 3. **Adding New Scattering Mechanisms**:
