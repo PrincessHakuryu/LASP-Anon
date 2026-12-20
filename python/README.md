@@ -66,7 +66,6 @@ python nnp-kappa.py \
     --no-relax \
     --no-relax-cell \
     --fc2-dim 2 2 1 \
-    
     --fc3-dim 2 2 1 \
     --fc3-cutoff -3 \
     --qgrid 12 12 12 \
