@@ -178,9 +178,3 @@ See [`python/README.md`](python/README.md) for configuring ASE + `phonopy` + `th
 
 LASP-Anon is distributed under the **GNU General Public License v3.0 (GPLv3)**, inherited from and compliant with ShengBTE. See [`LICENSE`](LICENSE) for full terms.
 
-## Citation
-
-If you use **LASP-Anon** in your research, please cite both LASP-Anon and the original ShengBTE paper:
-
-1. Q.-M. Liang, S.-M. Gu, Y.-F. Li, and Z.-P. Liu, *"LASP-Anon: A GPU-Accelerated Solver for Anharmonic Phonon Boltzmann Transport"* (2026).
-2. W. Li, J. Carrete, N. A. Katcho, and N. Mingo, *"ShengBTE: A solver of the Boltzmann transport equation for phonons"*, Comput. Phys. Commun. **185**, 1747–1758 (2024/2014 -> 2014).
