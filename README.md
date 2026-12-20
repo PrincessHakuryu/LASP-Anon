@@ -1,6 +1,6 @@
 # LASP-Anon: A GPU-Accelerated Solver for Anharmonic Phonon Boltzmann Transport
 
-**LASP-Anon** is an open-source, GPU-accelerated solver for the linearized Peierls–Boltzmann phonon transport equation (phonon BTE), redesigned upon [ShengBTE v1.5.1](https://bitbucket.org/sousaw/shengbte) as the anharmonic phonon-transport module of the **LASP** (*Large-scale Atomic Simulation with neural network Potential*) platform at Fudan University.
+**LASP-Anon** is an open-source, GPU-accelerated solver for the linearized Peierls–Boltzmann phonon transport equation (phonon BTE), redesigned upon [ShengBTE v1.5.1](https://bitbucket.org/sousaw/shengbte) as the anharmonic phonon-transport module of the **LASP** (*Large-scale Atomic Simulation with neural network Potential*) platform at Fudan University. It can be used directly on www.laspai.com
 
 By combining directive-based **OpenACC** GPU offloading, **OpenMP** host multithreading, **MPI** multi-GPU parallelism, strictly localized **FP32/FP64 mixed precision**, and **damped Pulay mixing (DIIS)** for self-consistent BTE iterations, LASP-Anon achieves **5–8× overall speedups** over 96-core CPU ShengBTE on a single consumer GPU (e.g., NVIDIA RTX 4090) while maintaining strict drop-in compatibility with all standard ShengBTE input and output files.
 
