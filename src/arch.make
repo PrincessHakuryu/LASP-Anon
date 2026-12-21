@@ -1,8 +1,8 @@
-SPGLIB_ROOT ?= /usr/local
-GPU_ARCH    ?= cc80,cc89
+SPGLIB_LIB ?= /usr/local/lib/libsymspg.so
+GPU_ARCH   ?= cc80,cc89
 
 export FFLAGS  = -O2 -Mpreprocess -acc -gpu=$(GPU_ARCH) -Minfo=accel,mp -Minline -traceback -mp
-export LDFLAGS = -L$(SPGLIB_ROOT)/lib -L$(SPGLIB_ROOT)/lib64 -lsymspg
+export LDFLAGS = $(SPGLIB_LIB) -Wl,-rpath,$(dir $(SPGLIB_LIB))
 export MPIFC   = mpif90
 
 MKL = $(MKLROOT)/lib/intel64/libmkl_lapack95_lp64.a -Wl,--start-group \

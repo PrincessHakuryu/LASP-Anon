@@ -41,20 +41,19 @@ LASP-Anon/
 
 ### Prerequisites
 1. **NVIDIA HPC SDK** (`nvfortran` / `mpif90` with OpenACC and CUDA support; tested with NVHPC 24.5–25.3, CUDA 12.x)
-2. **BLAS / LAPACK** (e.g., Intel oneAPI MKL or OpenBLAS/Netlib LAPACK providing `dgesv`, `zheev`, etc.)
+2. **BLAS / LAPACK** (e.g., Intel oneAPI MKL (recommended) or OpenBLAS/Netlib LAPACK providing `dgesv`, `zheev`, etc.)
 3. **spglib** (`libsymspg`, C/Fortran crystal-symmetry library, tested with v2.6)
 
 ### Portable `src/arch.make` Configuration
 Edit `src/arch.make` (or pass environment variables directly to `make`) to match your local `spglib` path and target GPU compute capability (`cc70` = V100, `cc80` = A100, `cc89` = RTX 4090):
 
 ```makefile
-SPGLIB_ROOT ?= /usr/local
-GPU_ARCH    ?= cc80,cc89
+SPGLIB_LIB ?= /usr/local/lib/libsymspg.so
+GPU_ARCH   ?= cc80,cc89
 
 export FFLAGS  = -O2 -Mpreprocess -acc -gpu=$(GPU_ARCH) -Minfo=accel,mp -Minline -traceback -mp
-export LDFLAGS = -L$(SPGLIB_ROOT)/lib -L$(SPGLIB_ROOT)/lib64 -lsymspg
+export LDFLAGS = $(SPGLIB_LIB) -Wl,-rpath,$(dir $(SPGLIB_LIB))
 export MPIFC   = mpif90
-
 MKL = $(MKLROOT)/lib/intel64/libmkl_lapack95_lp64.a -Wl,--start-group \
       $(MKLROOT)/lib/intel64/libmkl_intel_lp64.a \
       $(MKLROOT)/lib/intel64/libmkl_sequential.a \
@@ -68,11 +67,24 @@ export LIBS    = $(LAPACK)
 ```bash
 # 1. Load Intel MKL (or set MKLROOT) and NVIDIA HPC SDK environments
 #    Verify that `which mpif90` points to the NVIDIA HPC SDK wrapper.
+#    An example could be like this to activate the compilation envrionment (intel oneapi is needed).
+#    The environment needed by LASP-Anon is the same as OpenACC version of VASP.
+install_dir="/path/to/intel/oneapi"
+source ${install_dir}/setvars.sh intel64 --force
+export NVCOMPILERS=/path/to/your/hpc_sdk/Linux_x86_64
+export PATH=$NVCOMPILERS/25.3/compilers/bin:$PATH
+export MANPATH=$MANPATH:$NVCOMPILERS/25.3/compilers/man
+export PATH=$NVCOMPILERS/25.3/comm_libs/mpi/bin/:$PATH
+export LD_LIBRARY_PATH=$NVCOMPILERS/25.3/cuda/12.6/targets/x86_64-linux/lib:$LD_LIBRARY_PATH
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/lib/x86_64-linux-gnu/
+
+
 
 # 2. Compile the executable (produces ./ShengBTE in the repository root)
+#    You may need to specify the SPGLIB_LIB and GPU_ARCH (cc89 for RTX4090).
 cd src
 make clean
-make -j4
+make -j4 SPGLIB_LIB=/path/to/your/spglib/libsymspg.so GPU_ARCH=cc89
 cd ..
 ```
 
@@ -104,7 +116,7 @@ export OMP_PROC_BIND=close
 
 mpirun -np 1 /path/to/LASP-Anon/ShengBTE
 
-# Multi-GPU run (e.g., 4 GPUs on one node, 1 MPI rank per GPU, 8 OpenMP threads per rank)
+# Multi-GPU run (e.g., 4 GPUs on one node, 1 MPI rank per GPU, 8 OpenMP threads per rank, intel oneapi)
 mpirun -np 4 --map-by numa:PE=8 --bind-to core \
   -x OMP_NUM_THREADS=8 -x OMP_PLACES=cores -x OMP_PROC_BIND=close \
   /path/to/LASP-Anon/ShengBTE
@@ -170,7 +182,7 @@ See [`python/README.md`](python/README.md) for configuring ASE + `phonopy` + `th
 ### Development Roadmap
 - Multi-GPU memory chunking / streaming for ultra-dense **q**-point meshes where total retained processes exceed single-GPU VRAM.
 - Extension of the three-step GPU screening, sorting, and flat 1D contraction pipeline to four-phonon scattering.
-- Native in-memory coupling with machine-learning interatomic potentials within the LASP ecosystem.
+- Improve the treatment of imaginary phonon modes
 
 ---
 
